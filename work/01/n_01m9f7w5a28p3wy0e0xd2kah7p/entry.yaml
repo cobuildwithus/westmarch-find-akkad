@@ -1,0 +1,35 @@
+{
+  "id": "n_01m9f7w5a28p3wy0e0xd2kah7p",
+  "parent": "n_01m9f7w0ct74fdjv6axawzbhqe",
+  "kind": "result",
+  "title": "Do Agade and the Tigris share a numbered transliteration line in the pinned excerpt?",
+  "shortLabel": "Same-line name test",
+  "targets": [
+    "uri:cdli:P469679"
+  ],
+  "tags": [
+    "akkad",
+    "falsification",
+    "failed-check"
+  ],
+  "scope": {
+    "unit": "numbered ATF line",
+    "checked": 99,
+    "total": 99,
+    "populationId": "CDLI-P469679/sec-atf/aa77fe05b55e",
+    "disjoint": false,
+    "sensitivity": "Two explicit determinative-marked spellings in the pinned excerpt, including suffixed forms."
+  },
+  "artifactMeta": {
+    "primaryMediaType": "application/json",
+    "paperUniversalId": "CDLI-P469679",
+    "codePath": "run.py"
+  },
+  "run": {
+    "cmd": [
+      "python3",
+      "-I",
+      "/work/run.py"
+    ]
+  }
+}

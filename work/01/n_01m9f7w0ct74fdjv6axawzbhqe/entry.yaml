@@ -1,0 +1,36 @@
+{
+  "id": "n_01m9f7w0ct74fdjv6axawzbhqe",
+  "parent": "find-akkad",
+  "kind": "result",
+  "title": "Agade and Tigris spellings in the opening of the Curse of Agade",
+  "shortLabel": "Agade and Tigris attestations",
+  "claimedState": "supported",
+  "targets": [
+    "uri:cdli:P469679"
+  ],
+  "tags": [
+    "akkad",
+    "epigraphy",
+    "geography"
+  ],
+  "scope": {
+    "unit": "numbered ATF line",
+    "checked": 99,
+    "total": 99,
+    "populationId": "CDLI-P469679/sec-atf/aa77fe05b55e",
+    "disjoint": false,
+    "sensitivity": "Two explicit determinative-marked spellings in the pinned excerpt, including suffixed forms."
+  },
+  "artifactMeta": {
+    "primaryMediaType": "application/json",
+    "paperUniversalId": "CDLI-P469679",
+    "codePath": "run.py"
+  },
+  "run": {
+    "cmd": [
+      "python3",
+      "-I",
+      "/work/run.py"
+    ]
+  }
+}
