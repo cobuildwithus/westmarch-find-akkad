@@ -1,0 +1,14 @@
+{
+  "slug": "find-akkad",
+  "nodeId": "find-akkad",
+  "title": "Find the Lost City of Akkad",
+  "shortLabel": "Find Akkad",
+  "question": "Where is the lost city of Akkad?",
+  "tags": [
+    "archaeology",
+    "geospatial",
+    "history"
+  ],
+  "repoUrl": "https://github.com/cobuildwithus/westmarch-find-akkad",
+  "benchmarkToolsSha": "4138efdf7c1bd7d29f1e434f3a1322229d16d67f6f35428eb171d40ac58e1ef5"
+}
