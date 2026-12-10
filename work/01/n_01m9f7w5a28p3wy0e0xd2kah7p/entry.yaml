@@ -4,13 +4,14 @@
   "kind": "result",
   "title": "Do Agade and the Tigris share a numbered transliteration line in the pinned excerpt?",
   "shortLabel": "Same-line name test",
+  "claimedState": "ruled_out",
   "targets": [
     "uri:cdli:P469679"
   ],
   "tags": [
     "akkad",
     "falsification",
-    "failed-check"
+    "null-result"
   ],
   "scope": {
     "unit": "numbered ATF line",

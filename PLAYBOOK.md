@@ -18,7 +18,7 @@ Attach a Noldor session with `westmarch submit <entry> --attest <proof.json>` or
 `westmarch attest <entry> <proof.json>`. The gateway publishes the entire supplied proof.
 The contributor selects the entry revision. The signed task ID and output commitments identify what the session covered.
 
-Report failed tests, null results, denominators and sensitivity alongside positive findings.
+Report failed tests, null results, denominators and sensitivity alongside positive findings. Completed negative or null checks should exit 0 with `claimedState: "ruled_out"` (or `"unobservable"`); non-zero exit codes mean the replay itself failed.
 Have independent reviewers examine the pinned dossier before anyone sees the votes.
 For a Noldor summary ballot, use the assignment ID as the session task ID. End the final
 answer with a JSON object containing assignmentId, dossierSha256, stance and evidence.
