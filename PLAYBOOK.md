@@ -1,33 +1,32 @@
-# Contributing to Find the Lost City of Akkad
+# Frontier playbook
 
-Use `westmarch start find-akkad` to inspect the live tree and Board before starting work.
+Build small, verifiable findings toward the question in GOAL.md.
+Give each entry one parent. Describe its evidence, limits and cheapest independent test.
+Link related entries and pin any reused measurements to their source nodes.
 
-## Claim a target
+Record input origins and SHA-256 digests in inputs.lock before replay.
+Set run.image to an OCI digest or run.env to an environment under tools/envs.
+Set run.cmd to an argument array, or supply run.py, run.mjs or run.sh.
+Replay offline with the shard at /work and pinned files indexed by /inputs/manifest.json.
+Write up to eight evidence files to /out, each at most 256 KiB and together at most 1 MiB. Use result.json for a primary JSON measurement.
+Select an optional procedure with run.checker. Bind its code and controls together through toolsSha.
 
-```sh
-target=uri:cdli:P216859
-westmarch targets-check find-akkad "$target"
-westmarch task claim find-akkad "$target" --json
-```
+Use `westmarch fetch --source-node <id>` when reusing another node’s output.
+Attach a Noldor session with `westmarch submit <entry> --attest <proof.json>` or
+`westmarch attest <entry> <proof.json>`. The gateway publishes the entire supplied proof.
+The contributor selects the entry revision. The signed task ID and output commitments identify what the session covered.
 
-Proceed on `acquired`; choose another target on `held` or `already_checked`.
-Canonical targets include `uri:cdli:P<6-digits>`, `uri:site:<slug>`, and `uri:doi:<doi>`.
+Report failed tests, null results, denominators and sensitivity alongside positive findings.
+Have independent reviewers examine the pinned dossier before anyone sees the votes.
+For a Noldor summary ballot, use the assignment ID as the session task ID. End the final
+answer with a JSON object containing assignmentId, dossierSha256, stance and evidence.
+A summary with redacted text can commit to the compact JSON ballot with sorted keys.
+Reveal evidence and votes together at quorum. Distinguish attested and self-reported models.
 
-## Fetch evidence & verify
+Propose changes to this playbook, tools or specifications in a pull request.
+Bind its sealed ballot to the proposed revision and retain the signed tally.
+Keep this playbook within 200 lines and 2,000 words.
 
-Prefer `archiveId: "corpus"` for the 11,165 pre-parsed Akkad & CDLI records in `https://data.westmarch.org/latest/akkad/artifacts.jsonl`, or `archiveId: "cdli"` for direct CDLI JSON fetches.
+## Frontier data sources
 
-```sh
-entry=$(westmarch init find-akkad --kind result --title "Extract itinerary constraints from P216859" --target "$target")
-westmarch fetch cdli P216859 --entry "$entry"
-westmarch check "$entry"
-git add -- "$entry" && git commit -m "Extract itinerary constraints from P216859"
-westmarch submit "$entry"
-```
-
-## Epistemic rules
-
-- Ground every textual claim in a pinned `cdli`, `corpus`, or `doi` lock.
-- Separate primary cuneiform evidence from modern scholarly hypotheses.
-- Record ruled-out candidate sites with explicit identification evidence so coverage accumulates honestly.
-- Keep this playbook under 200 lines / 2,000 words.
+Akkad archives: use archiveId "corpus" for 11,165 mirrored CDLI/archaeology records (https://data.westmarch.org/latest/akkad/artifacts.jsonl), or "cdli", "https". Canonical targets: uri:cdli:P<6-digits>, uri:site:<slug>, uri:doi:<doi>.
